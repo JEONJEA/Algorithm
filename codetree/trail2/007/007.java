@@ -7,8 +7,24 @@ public class Main {
         int time = sc.nextInt();
         // Please write your code here.
 
-        System.out.println("secret code : " + sCode);
-        System.out.println("meeting point : " + mPoint);
-        System.out.println("time : " + time);
+        Meeting mt = new Meeting(sCode, mPoint, time);
+
+        System.out.println("secret code : " + mt.sCode);
+        System.out.println("meeting point : " + mt.mPoint);
+        System.out.println("time : " + mt.time);
+        
     }
+
 }
+class Meeting {
+        String sCode;
+        char mPoint;
+        int time;
+
+        Meeting(String sCode, char mPoint, int time) {
+            this.sCode = sCode;
+            this.mPoint = mPoint;
+            this.time = time;
+        }
+}
+
