@@ -13,27 +13,22 @@ public class Main {
         for(int i = 1; i < str.length(); i++) {
             char ch = str.charAt(i);
 
-            if(stack.isEmpty() && ch == ')') {
-                flag = false;
-                break;
-            }
-            else if(!stack.isEmpty() && stack.peek() != '(' && ch == ')') {
-                flag = false;
-                break;
-            }
-            else if(ch == '(') {
+            if(ch == '(') {
                 stack.push(ch);
             }
-            else if(!stack.isEmpty() && stack.peek() == '(' && ch == ')') {
-                stack.pop();
+            else if(ch == ')') {
+                if(stack.isEmpty()) {
+                    flag = false;
+                    break;
+                }
+                else {
+                    stack.pop();
+                }
             }
 
         }
 
-        if(!stack.isEmpty()) {
-            System.out.println("No");
-        }
-        else if(flag) {
+        if(flag && stack.isEmpty()) {
             System.out.println("Yes");
         }
         else {
