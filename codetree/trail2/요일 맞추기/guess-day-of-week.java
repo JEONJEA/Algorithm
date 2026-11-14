@@ -11,38 +11,25 @@ public class Main {
         String[] day = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
         int[] num_days = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
-        int num = 0;
-        if(m1 > m2) {
-            for(int i = m2; i < m1; i++) {
-                num += num_days[i];
-            }
-            num = num - d2 + d1;
-            num %= 7;
-
-            System.out.println(day[(7 - num) % 7]);
+        // 1월 1일부터 날짜 세기
+        int num1 = d1;
+        for(int i = 1; i < m1; i++) {
+            num1 += num_days[i];
         }
-        else if(m1 < m2) {
-            for(int i = m1; i < m2; i++) {
-                num += num_days[i];
-            }
-            num = num - d1 + d2;
-            num %= 7;
 
-            System.out.println(day[(num + 7) % 7]);
+        int num2 = d2;
+        for(int i = 1; i < m2; i++) {
+            num2 += num_days[i];
+        }
+
+        if(num1 > num2) {
+            System.out.println(day[(7 - (num1 - num2) % 7) % 7]);
         }
         else {
-            if(d1 > d2) {
-                num = d1 - d2;
-                num %= 7;
-                
-                System.out.println(day[(7 - num) % 7]);
-            }
-            else {
-                num = d2 - d1;
-                num %= 7;
-
-                System.out.println(day[(0 + num) % 7]);
-            }
+            System.out.println(day[(num2 - num1) % 7]);
         }
+        
+        
+
     }
 }
