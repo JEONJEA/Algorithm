@@ -17,7 +17,13 @@ public class Main {
             arr[i][3] = Integer.parseInt(st.nextToken());
         }
 
-        int sum = arr[0][0] + arr[1][0] + arr[1][1] + arr[2][0] + arr[2][1] + arr[2][2] + arr[3][0] + arr[3][1] + arr[3][2] + arr[3][3];
+        int sum = 0;
+
+        for(int i = 0; i < 4; i++) {
+            for(int j = 0; j <= i; j++) {
+                sum += arr[i][j];
+            }
+        }
 
         bw.write(sum + "");
 
