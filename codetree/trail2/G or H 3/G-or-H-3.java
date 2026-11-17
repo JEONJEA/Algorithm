@@ -29,7 +29,7 @@ public class Main {
             sum += arr[i];
 
             if(i > k + 1) {
-                sum -= arr[i - k - 1];
+                sum -= arr[i - (k + 1)];
             }
 
             max = Math.max(max, sum);
