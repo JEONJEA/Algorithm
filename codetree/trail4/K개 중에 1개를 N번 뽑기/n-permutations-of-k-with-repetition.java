@@ -15,7 +15,7 @@ public class Main {
     }
 
     public static void back(int curr) {
-        if(list.size() == n) {
+        if(curr == n + 1) {
             for(int i : list) {
                 System.out.print(i + " ");
             }
@@ -28,7 +28,7 @@ public class Main {
         
         for(int i = 1; i <= k; i++) {
             list.add(i);
-            back(i);
+            back(curr + 1);
             list.remove(list.size() - 1);
         }
     }
